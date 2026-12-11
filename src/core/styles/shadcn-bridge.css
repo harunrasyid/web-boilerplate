@@ -1,0 +1,71 @@
+/*
+ * shadcn variable contract, aliased onto the semantic design tokens.
+ * One block covers both themes: the semantic tokens flip in `.dark`.
+ * Never hard-code product colors here.
+ */
+
+:root {
+  --background: var(--surface-page);
+  --foreground: var(--text-default-body);
+
+  --card: var(--surface-layer-primary);
+  --card-foreground: var(--text-default-body);
+  --popover: var(--surface-layer-primary);
+  --popover-foreground: var(--text-default-body);
+
+  --primary: var(--surface-primary-default);
+  --primary-foreground: var(--text-on-color-heading);
+  --secondary: var(--surface-layer-secondary);
+  --secondary-foreground: var(--text-default-heading);
+  --muted: var(--surface-page-secondary);
+  --muted-foreground: var(--text-default-label);
+  --accent: var(--surface-primary-subtle);
+  --accent-foreground: var(--text-primary-default);
+  --destructive: var(--surface-error-red-only);
+
+  /* `--input` is shadcn's border color for fields (`border-input`), not their fill. */
+  --border: var(--border-subtle);
+  --input: var(--border-medium);
+  --ring: var(--border-primary-default);
+}
+
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: var(--border-radius-50);
+  --radius-md: var(--border-radius-100);
+  --radius-lg: var(--border-radius-200);
+  --radius-xl: var(--border-radius-200);
+  --radius-2xl: var(--border-radius-200);
+  --radius-3xl: var(--border-radius-200);
+  --radius-4xl: var(--border-radius-200);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

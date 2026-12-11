@@ -1,0 +1,36 @@
+---
+description: Kebab-case folders, PascalCase components, props/types file suffixes
+alwaysApply: true
+---
+
+# Folder and file naming
+
+Follow the project README conventions under `src/`.
+
+## Folders
+
+- Use **kebab-case** for all folders (e.g. `admin-page/`, `toggle-theme/`, `register-page/`).
+
+## Files
+
+| Kind | Convention | Examples |
+|------|------------|----------|
+| React component | **PascalCase** `.tsx` | `AdminPage.tsx`, `ToggleTheme.tsx` |
+| Module routes | **`Router.tsx`** under `pages/` | `src/modules/dashboard/pages/Router.tsx` |
+| Non-hook TypeScript | **kebab-case** `.ts` | `response-mapper.ts`, `toggle-theme-props.ts` |
+| Custom hooks | **camelCase** with `use` prefix | `useAdvice.ts` |
+| Component props (separate file) | **kebab-case** + `-props.ts` | `button-props.ts` for `Button.tsx` |
+| Types / interfaces (separate file) | **kebab-case** + `-types.ts` | `vehicle-types.ts` |
+
+## Variables and types (naming)
+
+- Functions, variables, runtime-mutable values: **camelCase** (`isEmptyArray`).
+- True constants (immutable for the module): **SCREAMING_SNAKE_CASE** (`BASE_URL`).
+- Types and interfaces: **PascalCase** (`Vehicle`, `BackendResponse`).
+- Component props types: **PascalCase** ending in **`Props`** (`VehicleProps`).
+- Booleans: **camelCase**, read as yes/no (`isLoading`, `hasError`, `canEdit`).
+
+## Tests and Storybook
+
+- Unit tests: co-located **`*.test.ts`** / **`*.test.tsx`** next to the code under test.
+- Storybook: **`*.stories.tsx`** next to the component.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-rhea",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/core/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "phosphor",
+  "rtl": false,
+  "aliases": {
+    "components": "@/shared/vendors/shadcn/components",
+    "utils": "@/shared/vendors/shadcn/lib/utils",
+    "ui": "@/shared/vendors/shadcn/components/ui",
+    "lib": "@/shared/vendors/shadcn/lib",
+    "hooks": "@/shared/vendors/shadcn/lib/hooks"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}

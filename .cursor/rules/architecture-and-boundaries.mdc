@@ -1,0 +1,64 @@
+---
+description: Core vs modules vs shared layout, import boundaries, barrel exports
+alwaysApply: true
+---
+
+# Architecture and boundaries
+
+## Three layers
+
+- **`src/core`** — Application foundation only: `main.tsx`, global CSS (`index.css`), app shell layouts, top-level routing (`router/Router.tsx`), route guards (`protected-route`, `role-guard`), core test setup. **No feature-specific UI**; core components are structural and used at the app root.
+
+- **`src/modules/<feature>`** — Feature-based modules (see `src/modules/README.md`, module examples like `src/modules/dashboard/README.md` and `src/modules/dashboard/pages/README.md`). Details below.
+
+- **`src/shared`** — Generic code used by **two or more modules** or true infrastructure (API client, shared hooks, shared types). **Do not import from one module into another**; share via `src/shared` or routing/state.
+
+## Module layout (`src/modules/<feature>/`)
+
+**Root (required / standard)**
+
+- **`pages/Router.tsx`** — Module route definitions (`RouteObject[]`), lazy page imports, nested routes, guards (e.g. `RoleGuard`). Auto-discovered by `src/core/router/Router.tsx`.
+- **`pages/`** — Route-level screens; each route target should live here (one folder per page unless trivial).
+
+**Optional folders (shared only within this module — multiple pages or module-wide concerns)**
+
+- **`components/`** — UI used across **this module’s** pages (e.g. a module layout shell). Not for app-wide shells (those belong in `src/core`).
+- **`hooks/`** — Custom hooks reused by **several pages** in this module.
+- **`services/`** — API calls and data-fetching logic shared **inside this module**.
+- **`types/`** — TypeScript types/interfaces shared **inside this module**.
+- **`utils/`** — Pure helpers shared **inside this module**.
+- **`constants/`** — Configuration and constants shared **inside this module**.
+
+**Rules:** Add these only when there is real reuse **within the module**. Do not create empty folders up front. Use **`index.ts`** barrel files at module or folder boundaries for clean exports.
+
+## Page layout (`src/modules/<feature>/pages/<page-name>/`)
+
+**Minimum**
+
+- **`PageName.tsx`** — Main page component.
+- **`index.ts`** — Re-export for lazy imports and short paths.
+
+**Optional subfolders (add when needed — see `src/modules/dashboard/pages/README.md`)**
+
+- **`components/`** — When the page has **two or more** UI pieces that belong only to this page.
+- **`constants/`** — Endpoints, config, enums, static tables for this page.
+- **`hooks/`** — State and side effects specific to this page.
+- **`services/`** — API calls / fetch logic for this page.
+- **`types/`** — Types and interfaces scoped to this page.
+- **`utils/`** — Mappers and helpers scoped to this page.
+- **`assets/`** — Images, icons, or other static files for this page (when applicable).
+
+**Rules:** **Start simple** (often just `PageName.tsx` + `index.ts`). **Colocate** page-specific code in the page folder. If something is reused by **another page in the same module**, move it up to the **module-level** folder of the same name. If reused by **another module**, move it to **`src/shared`** (or expose via routing/state), never by importing sibling modules.
+
+## Import rules
+
+- Modules **must not** import from sibling modules (e.g. `@/modules/auth` from `@/modules/dashboard`).
+- Prefer `@/` path alias; it maps to `src/` (see `tsconfig.app.json`).
+
+## shadcn / vendor UI
+
+- shadcn primitives and helpers live under **`@/shared/vendors/shadcn/`** (e.g. `@/shared/vendors/shadcn/components/ui/button`). ESLint may ignore parts of this tree; change vendored UI only when intentional.
+
+## Barrel exports
+
+- Use **`index.ts`** at module or folder boundaries to re-export public symbols and keep import paths clean (see `src/modules/README.md`).

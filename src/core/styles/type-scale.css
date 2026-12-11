@@ -1,0 +1,58 @@
+/*
+ * Responsive type scale. Mobile-first: base is mobile and desktop overrides
+ * land at 48rem (Tailwind's `md` breakpoint).
+ */
+
+:root {
+  --font-heading-h1-text-size: 48px;
+  --font-heading-h1-line-height: 72px;
+  --font-heading-h1-paragraph-spacing: 72px;
+  --font-heading-h2-text-size: 40px;
+  --font-heading-h2-line-height: 60px;
+  --font-heading-h2-paragraph-spacing: 60px;
+  --font-heading-h3-text-size: 32px;
+  --font-heading-h3-line-height: 48px;
+  --font-heading-h3-paragraph-spacing: 48px;
+  --font-heading-h4-text-size: 28px;
+  --font-heading-h4-line-height: 42px;
+  --font-heading-h4-paragraph-spacing: 42px;
+  --font-heading-h5-text-size: 24px;
+  --font-heading-h5-line-height: 36px;
+  --font-heading-h5-paragraph-spacing: 36px;
+  --font-heading-h6-text-size: 20px;
+  --font-heading-h6-line-height: 32px;
+  --font-heading-h6-paragraph-spacing: 32px;
+  --font-copy-body-lg-text-size: 18px;
+  --font-copy-body-lg-line-height: 28px;
+  --font-copy-body-lg-paragraph-spacing: 28px;
+  --font-copy-body-text-size: 16px;
+  --font-copy-body-line-height: 24px;
+  --font-copy-body-paragraph-spacing: 24px;
+  --font-copy-body-sm-text-size: 14px;
+  --font-copy-body-sm-line-height: 20px;
+  --font-copy-body-sm-paragraph-spacing: 20px;
+  --font-copy-body-xsm-text-size: 12px;
+  --font-copy-body-xsm-line-height: 18px;
+  --font-copy-body-xsm-paragraph-spacing: 18px;
+  --font-copy-label-text-size: 10px;
+  --font-copy-label-line-height: 16px;
+  --font-copy-label-paragraph-spacing: 16px;
+}
+
+/* desktop */
+@media (min-width: 48rem) {
+  :root {
+    --font-heading-h1-text-size: 62px;
+    --font-heading-h1-line-height: 92px;
+    --font-heading-h1-paragraph-spacing: 92px;
+    --font-heading-h2-text-size: 48px;
+    --font-heading-h2-line-height: 72px;
+    --font-heading-h2-paragraph-spacing: 72px;
+    --font-heading-h3-text-size: 40px;
+    --font-heading-h3-line-height: 60px;
+    --font-heading-h3-paragraph-spacing: 60px;
+    --font-heading-h4-text-size: 32px;
+    --font-heading-h4-line-height: 48px;
+    --font-heading-h4-paragraph-spacing: 48px;
+  }
+}

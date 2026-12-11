@@ -1,0 +1,26 @@
+---
+description: Vitest, React Testing Library, co-located tests, Storybook
+globs: "**/*.{test.ts,test.tsx,stories.tsx}"
+alwaysApply: false
+---
+
+# Testing and Storybook
+
+## Vitest
+
+- **`npm run test`**, **`npm run test:watch`**, **`npm run test:coverage`**, **`npm run test:ui`** (see README).
+- Environment: **`jsdom`**; setup: **`src/core/tests/setup.ts`** (`vite.config.ts` `test.setupFiles`).
+- **lint-staged** runs **`vitest related --run`** on staged `src/**/*.{ts,tsx}` — keep tests passing for touched files.
+
+## File placement
+
+- Co-locate **`*.test.ts`** / **`*.test.tsx`** next to the module under test (same folder as the component or util).
+
+## React Testing Library
+
+- Prefer queries and patterns consistent with **@testing-library/react** already in the project.
+
+## Storybook
+
+- **`npm run storybook`** (port 6006), **`npm run build-storybook`**.
+- Stories: **`*.stories.tsx`** beside the component (e.g. `ToggleTheme.stories.tsx`).

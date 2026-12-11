@@ -1,0 +1,44 @@
+/* Global CSS — Tailwind v4, local design-system layers, and active product theme */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './styles/type-scale.css';
+@import './styles/dimensions.css';
+@import './styles/tokens.css';
+@import './styles/shadcn-bridge.css';
+
+/* Product palette — swap to ./themes/theme-b.css or ./themes/theme-c.css for other products */
+@import './themes/theme-a.css';
+
+@source '../**/*.{ts,tsx}';
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/tailwind.css matches `data-selected` only as `data-selected="true"`,
+   but Base UI marks a selected option with a bare `data-selected`. */
+@custom-variant data-selected {
+  &:where([data-selected]:not([data-selected='false'])) {
+    @slot;
+  }
+}
+
+@theme {
+  /* TODO: add your custom tailwind responsive breakpoint here */
+  /* Default tailwind breakpoint: 'sm': 40rem (640px),
+    'md': 48rem (768px),
+    'lg': 64rem (1024px),
+    'xl': 80rem (1280px),
+    '2xl': 96rem (1536px),
+  */
+  --breakpoint-3xl: 100rem;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    overflow-wrap: anywhere;
+  }
+}

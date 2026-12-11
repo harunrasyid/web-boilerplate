@@ -1,0 +1,56 @@
+---
+description: Semantic HTML and accessible names for React markup
+globs: src/**/*.{tsx,jsx}
+alwaysApply: true
+---
+
+# Semantic HTML and accessibility
+
+When writing or editing React markup, prefer meaningful HTML over nested anonymous `<div>`s, and give interactive controls an accessible name.
+
+`eslint-plugin-jsx-a11y` does not support ESLint 10 yet, so this rule is the enforcement until that plugin can be enabled. Follow it on every TSX change.
+
+## Prefer
+
+| Intent | Prefer |
+| --- | --- |
+| Page / major region | `<main>`, `<header>`, `<footer>`, `<aside>`, `<nav>`, `<section>` |
+| Standalone content block with a heading | `<article>` or `<section>` |
+| Lists | `<ul>` / `<ol>` / `<li>` |
+| Tabular data | `<table>` / `<thead>` / `<tbody>` / `<tr>` / `<th>` / `<td>` |
+| Text | `<p>`, `<h1>`–`<h6>`; `<span>` only for inline styling |
+| Quoted text | `<blockquote>` |
+| Actions | `<button type="button">` or `<a href>` — never clickable `<div>` / `<span>` |
+| Forms | `<form>`, `<label htmlFor>` or wrapping `<label>`, `<fieldset>`, `<legend>` |
+| Media with a caption | `<figure>` / `<figcaption>` |
+| Disclosure | `<details>` / `<summary>` when that matches the UX |
+
+- One `<h1>` per page view. Do not put a second `<h1>` in the app chrome.
+- Do not skip heading levels.
+- App shell owns `<main>` (see `AppLayout`). Page content uses `<section>` (or `<article>`), not another `<main>`.
+
+## Avoid div soup
+
+- Do not wrap content in a `<div>` when a semantic element can take the same Tailwind classes.
+- Do not add wrapper `<div>`s only for structure.
+- Do not use `<div onClick>` or keyboard-less interactive divs.
+- Do not fake lists or tables with nested divs.
+
+## When `<div>` or `<span>` is fine
+
+- A design-system / headless slot that must render a non-semantic host.
+- A presentational box with no landmark, heading, or interactive role.
+- A fragment when no DOM node is needed.
+
+## Accessible names
+
+- Buttons, links, and inputs need a visible label, `<label>`, or `aria-label`. Icon-only controls must have `aria-label`.
+- Decorative icons: `aria-hidden`.
+- More than one `<nav>` (or other repeated landmark) needs a distinguishing `aria-label`.
+- External links: `target="_blank"` only with `rel="noopener noreferrer"`.
+- Images: meaningful `alt`. Decorative images: `alt=""`.
+- Loading and async status text: `role="status"` (or `aria-live="polite"`).
+
+## Review check
+
+Before finishing a TSX change: if removing a `<div>` still expresses the same meaning and layout with a semantic tag or fragment, replace it.

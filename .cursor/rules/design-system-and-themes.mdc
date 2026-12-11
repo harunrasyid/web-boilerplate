@@ -1,0 +1,50 @@
+---
+description: Local design-system CSS layers, Product A/B/C themes, token utilities, and shadcn primitives
+alwaysApply: true
+---
+
+# Design system, product themes, and shadcn
+
+This repository ships its own design-system CSS layers under `src/core/styles/` and `src/core/themes/` on top of Tailwind CSS v4 and vendored shadcn/Base UI primitives. Keep product theme names generic (Product A, Product B, Product C) and self-contained.
+
+## Global wiring (do not remove casually)
+
+1. **`src/core/index.css`** — Import once at the app CSS entry:
+
+   ```css
+   @import 'tailwindcss';
+   @import 'tw-animate-css';
+   @import 'shadcn/tailwind.css';
+   @import './styles/type-scale.css';
+   @import './styles/dimensions.css';
+   @import './styles/tokens.css';
+   @import './styles/shadcn-bridge.css';
+   @import './themes/theme-a.css';
+   ```
+
+   - `styles/type-scale.css` — responsive heading and body type scale (`md` desktop overrides).
+   - `styles/dimensions.css` — spacing, corner radius, and border width scales.
+   - `styles/tokens.css` — `@theme inline` mapping semantic custom properties to Tailwind utilities (`text-heading-h4`, `text-text-primary-default`, `bg-surface-page`, `rounded-100`).
+   - `styles/shadcn-bridge.css` — aliases shadcn variables (`--background`, `--foreground`, `--primary`, etc.) and radius steps onto the semantic tokens so vendored shadcn components automatically follow the active product theme and `.dark` mode.
+   - `themes/theme-a.css` (or `theme-b.css` / `theme-c.css`) — active product palette (`:root` + `.dark`) and self-hosted font imports.
+
+2. Do **not** import theme CSS from `main.tsx`; styles load via `index.css` only.
+
+## Product themes
+
+Default theme is **Product A** (`./themes/theme-a.css`).
+
+To switch products, change the theme import in `src/core/index.css` (import exactly one):
+
+| Product | Import | Font |
+|---|---|---|
+| Product A (default) | `@import './themes/theme-a.css';` | PT Sans (`@fontsource/pt-sans`) |
+| Product B | `@import './themes/theme-b.css';` | Plus Jakarta Sans (`@fontsource/plus-jakarta-sans`) |
+| Product C | `@import './themes/theme-c.css';` | PT Sans (`@fontsource/pt-sans`) |
+
+## In components
+
+- Import UI primitives from `@/shared/vendors/shadcn/components/ui/...` (e.g. `import { Button } from '@/shared/vendors/shadcn/components/ui/button'`).
+- Use `cn` from `@/shared/vendors/shadcn/lib/utils` (extended `tailwind-merge` aware of custom type and radius tokens).
+- Prefer **token utilities** (`text-heading-h4`, `text-text-primary-default`, `bg-surface-page`, `rounded-100`) and CSS variables (`var(--text-default-heading)`) over ad hoc hex/RGB.
+- Use **Tailwind** for generic layout/spacing when that is the established mix in the file.

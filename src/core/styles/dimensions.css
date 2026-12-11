@@ -1,0 +1,34 @@
+/*
+ * Numeric scales (spacing, corner radii, border widths) as px custom properties.
+ */
+
+:root {
+  --scale-0: 0px;
+  --scale-25: 1px;
+  --scale-50: 2px;
+  --scale-100: 4px;
+  --scale-200: 8px;
+  --scale-300: 12px;
+  --scale-400: 16px;
+  --scale-500: 20px;
+  --scale-600: 24px;
+  --scale-700: 28px;
+  --scale-800: 32px;
+  --scale-900: 36px;
+  --scale-1000: 40px;
+  --scale-1100: 48px;
+  --scale-1200: 56px;
+  --scale-1300: 64px;
+  --scale-1400: 72px;
+  --scale-1500: 96px;
+  --border-radius-50: 2px;
+  --border-radius-100: 4px;
+  --border-radius-200: 8px;
+  --border-radius-none: 0px;
+  --border-radius-round: 96px;
+  --border-width-25: 1px;
+  --border-width-50: 2px;
+  --border-width-100: 4px;
+  --border-width-200: 8px;
+  --border-width-none: 0px;
+}
